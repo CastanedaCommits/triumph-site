@@ -243,7 +243,7 @@ gateForm.addEventListener("submit", (event) => {
     return;
   }
 
-  setFeedback(gateFeedback, "Contrasena incorrecta. Intenta otra vez.", "error");
+  setFeedback(gateFeedback, "Contraseña incorrecta. Intenta otra vez.", "error");
 });
 
 startQuestionsButton.addEventListener("click", () => {
