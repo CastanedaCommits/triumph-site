@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal de salvacion de Paulina</title>
+    <meta
+      name="description"
+      content="Sitio con contrasena, landing narrativa, cinco preguntas y una revelacion final"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <audio id="bg-audio" src="./media/background.mp3" loop preload="auto"></audio>
+
+    <div class="atmosphere" aria-hidden="true">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="orb orb-three"></div>
+      <div class="grid"></div>
+    </div>
+
+    <main class="shell">
+      <section class="panel gate-panel" id="gate-panel">
+        <div class="panel-gloss" aria-hidden="true"></div>
+        <form id="gate-form" class="stack">
+          <label for="gate-input">Contrasena. [Coloca la primer peli que viste solo con Possu]</label>
+          <div class="input-row">
+            <input
+              id="gate-input"
+              name="gate-input"
+              type="password"
+              autocomplete="off"
+              placeholder="Escribe la contrasena"
+              required
+            />
+            <button type="submit" class="primary-btn">Entrar</button>
+          </div>
+          <p class="feedback" id="gate-feedback" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel quiz-panel hidden" id="quiz-panel">
+        <div class="panel-gloss" aria-hidden="true"></div>
+
+        <div class="utility-bar">
+          <button type="button" class="ghost-btn" id="audio-toggle">Activar audio</button>
+          <button type="button" class="ghost-btn" id="reset-progress">Reiniciar</button>
+        </div>
+
+        <section id="landing-stage" class="stage-card">
+          <div class="dialogue-layout">
+            <div class="dialogue-media">
+              <img src="./media/1.webp" alt="Primera escena del portal" />
+            </div>
+            <div class="dialogue-copy">
+              <p class="hero-kicker">Portal de salvacion de Paulina</p>
+              <h1 class="stage-title">En busca del Triunfo</h1>
+              <p class="hero-copy">Entraste al averno. Resuelve las preguntas. Salva a la chica</p>
+              <p class="hero-story">
+                Bienvenido Mateo... Yo, la manifestiacion digital de tus pesadillas he encerrado a tu querida Paulina
+                por su inquinidad. Ahora, solo el verdadero amor tuyo podra salvarla. Resuelve mi examen, prueba que
+                Paulina merece de tu amor. [Si te atoras mensajea a "mermaidtoes." en discord. Puede que te de una pista {Def no es Paulina} ]
+              </p>
+              <button type="button" class="primary-btn stage-cta" id="start-questions">Comenzar examen</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="quiz-stage" class="hidden">
+          <div class="quiz-header">
+            <div>
+              <p class="panel-label">Secuencia de preguntas</p>
+              <h2 id="question-title">Transmision 01</h2>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-bar">
+              <span id="progress-fill"></span>
+            </div>
+            <div class="progress-dots" id="progress-dots"></div>
+          </div>
+
+          <article class="question-card" id="question-card">
+            <div class="dialogue-layout">
+              <div class="dialogue-media">
+                <img id="question-image" src="./media/2.webp" alt="Imagen de la pregunta actual" />
+              </div>
+              <div class="dialogue-copy">
+                <p class="question-eyebrow" id="question-count">Pregunta 1 de 5</p>
+                <h3 id="question-prompt"></h3>
+                <p class="question-hint" id="question-hint"></p>
+
+                <form id="answer-form" class="stack">
+                  <label for="answer-input">Respuesta</label>
+                  <div class="input-row">
+                    <input
+                      id="answer-input"
+                      name="answer-input"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Escribe tu respuesta"
+                      required
+                    />
+                    <button type="submit" class="primary-btn">Enviar</button>
+                  </div>
+                  <p class="feedback" id="answer-feedback" role="alert"></p>
+                </form>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <article id="reveal-stage" class="reveal-card hidden">
+          <div class="dialogue-layout">
+            <div class="dialogue-media">
+              <img src="./media/7.jpg" alt="Escena final del portal" />
+            </div>
+            <div class="dialogue-copy">
+              <p class="question-eyebrow">Portal abierto</p>
+              <h3>PRUEBA SUPERADA</h3>
+              <p class="panel-copy">Has desbloqueado el comando para liberar a Paulina.</p>
+              <p class="panel-copy">Superaste las cinco preguntas. Regresa al VC del Ziggu y libera a tu amada usando el siguiente comando para el bot.</p>
+              <div class="command-pill">/triumph</div>
+              <p class="reveal-note">Lograste responder todas las preguntas que te lance, la liberare por ahora, por ahora.....</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
